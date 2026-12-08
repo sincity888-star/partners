@@ -16,3 +16,6 @@ build/web/*.import
 Thumbs.db
 .DS_Store
 *.tmp
+
+.vercel
+.env*

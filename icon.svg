@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#031938"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#EE5626" stroke-width="26" stroke-dasharray="37.7 113.1"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#24A8E8" stroke-width="26" stroke-dasharray="37.7 113.1" stroke-dashoffset="-37.7"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#6AC238" stroke-width="26" stroke-dasharray="37.7 113.1" stroke-dashoffset="-75.4"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#F5D118" stroke-width="26" stroke-dasharray="37.7 113.1" stroke-dashoffset="-113.1"/>
+  <circle cx="128" cy="128" r="56" fill="#0677BD" stroke="#031938" stroke-width="5"/>
+  <circle cx="128" cy="128" r="36" fill="#062A59" stroke="#1565A8" stroke-width="4"/>
+  <text x="128" y="143" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#FFFFFF" text-anchor="middle">P</text>
+</svg>

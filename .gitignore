@@ -1,0 +1,18 @@
+# Godot 4+ cache & local editor metadata
+.godot/
+.import/
+
+# Android APK (>100 MB, holdes lokalt så GitHub ikke afviser push; Web-build i build/web inkluderes til Vercel!)
+build/android/
+build/web/*.import
+*.apk
+*.aab
+*.keystore
+
+# Vercel local link metadata
+.vercel/
+
+# OS / temp files
+Thumbs.db
+.DS_Store
+*.tmp

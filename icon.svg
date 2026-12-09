@@ -1,10 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="48" fill="#031938"/>
-  <circle cx="128" cy="128" r="96" fill="none" stroke="#EE5626" stroke-width="26" stroke-dasharray="37.7 113.1"/>
-  <circle cx="128" cy="128" r="96" fill="none" stroke="#24A8E8" stroke-width="26" stroke-dasharray="37.7 113.1" stroke-dashoffset="-37.7"/>
-  <circle cx="128" cy="128" r="96" fill="none" stroke="#6AC238" stroke-width="26" stroke-dasharray="37.7 113.1" stroke-dashoffset="-75.4"/>
-  <circle cx="128" cy="128" r="96" fill="none" stroke="#F5D118" stroke-width="26" stroke-dasharray="37.7 113.1" stroke-dashoffset="-113.1"/>
-  <circle cx="128" cy="128" r="56" fill="#0677BD" stroke="#031938" stroke-width="5"/>
-  <circle cx="128" cy="128" r="36" fill="#062A59" stroke="#1565A8" stroke-width="4"/>
-  <text x="128" y="143" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#FFFFFF" text-anchor="middle">P</text>
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="52%" r="65%">
+      <stop offset="0%" stop-color="#066EB8"/>
+      <stop offset="60%" stop-color="#023876"/>
+      <stop offset="100%" stop-color="#001A42"/>
+    </radialGradient>
+    <radialGradient id="hub" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#0D4385"/>
+      <stop offset="100%" stop-color="#041E44"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="264" r="224" fill="#000000" fill-opacity="0.32"/>
+  <path d="M 256.00 162.00 L 256.00 52.00 Q 286.28 25.98 308.80 58.95 L 280.33 165.20 Z" fill="#EE5626" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 280.33 165.20 L 308.80 58.95 Q 344.78 41.66 358.00 79.33 L 303.00 174.59 Z" fill="#18A0E4" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 303.00 174.59 L 358.00 79.33 Q 397.23 71.94 400.25 111.75 L 322.47 189.53 Z" fill="#6DC438" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 322.47 189.53 L 400.25 111.75 Q 440.06 114.77 432.67 154.00 L 337.41 209.00 Z" fill="#F6D218" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 337.41 209.00 L 432.67 154.00 Q 470.34 167.22 453.05 203.20 L 346.80 231.67 Z" fill="#EE5626" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 346.80 231.67 L 453.05 203.20 Q 486.02 225.72 460.00 256.00 L 350.00 256.00 Z" fill="#18A0E4" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 350.00 256.00 L 460.00 256.00 Q 486.02 286.28 453.05 308.80 L 346.80 280.33 Z" fill="#6DC438" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 346.80 280.33 L 453.05 308.80 Q 470.34 344.78 432.67 358.00 L 337.41 303.00 Z" fill="#F6D218" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 337.41 303.00 L 432.67 358.00 Q 440.06 397.23 400.25 400.25 L 322.47 322.47 Z" fill="#EE5626" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 322.47 322.47 L 400.25 400.25 Q 397.23 440.06 358.00 432.67 L 303.00 337.41 Z" fill="#18A0E4" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 303.00 337.41 L 358.00 432.67 Q 344.78 470.34 308.80 453.05 L 280.33 346.80 Z" fill="#6DC438" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 280.33 346.80 L 308.80 453.05 Q 286.28 486.02 256.00 460.00 L 256.00 350.00 Z" fill="#F6D218" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 256.00 350.00 L 256.00 460.00 Q 225.72 486.02 203.20 453.05 L 231.67 346.80 Z" fill="#EE5626" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 231.67 346.80 L 203.20 453.05 Q 167.22 470.34 154.00 432.67 L 209.00 337.41 Z" fill="#18A0E4" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 209.00 337.41 L 154.00 432.67 Q 114.77 440.06 111.75 400.25 L 189.53 322.47 Z" fill="#6DC438" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 189.53 322.47 L 111.75 400.25 Q 71.94 397.23 79.33 358.00 L 174.59 303.00 Z" fill="#F6D218" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 174.59 303.00 L 79.33 358.00 Q 41.66 344.78 58.95 308.80 L 165.20 280.33 Z" fill="#EE5626" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 165.20 280.33 L 58.95 308.80 Q 25.98 286.28 52.00 256.00 L 162.00 256.00 Z" fill="#18A0E4" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 162.00 256.00 L 52.00 256.00 Q 25.98 225.72 58.95 203.20 L 165.20 231.67 Z" fill="#6DC438" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 165.20 231.67 L 58.95 203.20 Q 41.66 167.22 79.33 154.00 L 174.59 209.00 Z" fill="#F6D218" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 174.59 209.00 L 79.33 154.00 Q 71.94 114.77 111.75 111.75 L 189.53 189.53 Z" fill="#EE5626" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 189.53 189.53 L 111.75 111.75 Q 114.77 71.94 154.00 79.33 L 209.00 174.59 Z" fill="#18A0E4" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 209.00 174.59 L 154.00 79.33 Q 167.22 41.66 203.20 58.95 L 231.67 165.20 Z" fill="#6DC438" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 231.67 165.20 L 203.20 58.95 Q 225.72 25.98 256.00 52.00 L 256.00 162.00 Z" fill="#F6D218" stroke="#021838" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="96" fill="#0779C2" stroke="#021838" stroke-width="6"/>
+  <circle cx="256" cy="262" r="68" fill="#000000" fill-opacity="0.40"/>
+  <circle cx="256" cy="256" r="67" fill="#021530"/>
+  <circle cx="256" cy="256" r="59" fill="url(#hub)" stroke="#1E7AC4" stroke-width="5.5"/>
+  <path d="M 212 232 A 48 48 0 0 1 300 232" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M 233 216 H 262 C 279 216 290 226 290 241 C 290 256 279 266 262 266 H 249 V 296 H 233 Z M 249 230 V 252 H 261 C 269 252 274 248 274 241 C 274 234 269 230 261 230 Z"/>
 </svg>

@@ -6,6 +6,12 @@
   "outputDirectory": "build/web",
   "headers": [
     {
+      "source": "/(.*)\\.(manifest\\.json|service\\.worker\\.js|html)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
       "source": "/(.*)\\.wasm",
       "headers": [
         { "key": "Content-Type", "value": "application/wasm" },
@@ -16,7 +22,7 @@
       "source": "/(.*)\\.pck",
       "headers": [
         { "key": "Content-Type", "value": "application/octet-stream" },
-        { "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     }
   ]

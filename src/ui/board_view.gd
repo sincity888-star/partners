@@ -720,5 +720,10 @@ func _draw() -> void:
 			var br: float = maxf(10.0, _token_r * 0.85)
 			draw_circle(bpos, br, Color("#032248"))
 			draw_arc(bpos, br, 0.0, TAU, 20, ThemePalette.CYAN_GLOW, 1.6, true)
-			var bfs: int = max(9, int(br * 1.05))
-			draw_string(font, bpos + Vector2(-br, float(bfs) * 0.36), badge, HORIZONTAL_ALIGNMENT_CENTER, br * 2.0, bfs, Color.WHITE)
+			if badge == "♥" or badge == "HEART":
+				ThemePalette.draw_vector_icon(self, bpos, br * 0.60, "heart", Color.WHITE)
+			elif badge == "⇄" or badge == "SWAP":
+				ThemePalette.draw_vector_icon(self, bpos, br * 0.62, "swap", Color.WHITE)
+			else:
+				var bfs: int = max(9, int(br * 1.05))
+				draw_string(font, bpos + Vector2(-br, float(bfs) * 0.36), badge, HORIZONTAL_ALIGNMENT_CENTER, br * 2.0, bfs, Color.WHITE)

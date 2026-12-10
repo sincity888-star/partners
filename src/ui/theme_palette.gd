@@ -584,3 +584,276 @@ static func _draw_preset_human_avatar(canvas: CanvasItem, c: Vector2, r: float, 
 			# "star_pawn": Smilende gylden 3D-vinderbrik!
 			canvas.draw_circle(c, r, Color("#072A58"))
 			draw_standing_pawn(canvas, c + Vector2(0, r * 0.64), r * 1.25, Color("#F5CE18"))
+
+
+# ---------------------------------------------------------------------------
+# 100% Skrifttype-uafhængige Vektor-ikoner (virker ens på Web/Vercel, iOS, Android & PC!)
+# ---------------------------------------------------------------------------
+
+## Tilknytter et skarpt vektor-ikon til en knap (rydder evt. Unicode-tekst så browser/mobil aldrig viser '□'!).
+static func set_button_vector_icon(
+	btn: Button,
+	icon_kind: String,
+	icon_col: Color = Color.WHITE,
+	scale_factor: float = 0.34,
+	cutout_col: Color = Color("#1A80C8")
+) -> void:
+	if btn == null:
+		return
+	btn.text = ""
+	btn.set_meta("vec_icon_kind", icon_kind)
+	btn.set_meta("vec_icon_col", icon_col)
+	btn.set_meta("vec_icon_scale", scale_factor)
+	btn.set_meta("vec_icon_cutout", cutout_col)
+	if not btn.has_meta("vec_icon_hooked"):
+		btn.set_meta("vec_icon_hooked", true)
+		btn.draw.connect(func() -> void:
+			var k: String = String(btn.get_meta("vec_icon_kind", ""))
+			if k.is_empty():
+				return
+			var c_col: Color = btn.get_meta("vec_icon_col", Color.WHITE) as Color
+			var sc: float = float(btn.get_meta("vec_icon_scale", 0.34))
+			var cut_c: Color = btn.get_meta("vec_icon_cutout", Color("#1A80C8")) as Color
+			if btn.disabled:
+				c_col = Color(c_col.r, c_col.g, c_col.b, 0.45)
+			var rad: float = minf(btn.size.x, btn.size.y) * sc
+			draw_vector_icon(btn, btn.size * 0.5, rad, k, c_col, cut_c)
+		)
+	btn.queue_redraw()
+
+
+static func _draw_thick_round_seg(canvas: CanvasItem, a: Vector2, b: Vector2, col: Color, w: float) -> void:
+	canvas.draw_line(a, b, col, w, true)
+	canvas.draw_circle(a, w * 0.48, col)
+	canvas.draw_circle(b, w * 0.48, col)
+
+
+## Tegner et skarpt vektor-ikon centreret omkring `c` med karakteristisk radius `r`.
+static func draw_vector_icon(
+	canvas: CanvasItem,
+	c: Vector2,
+	r: float,
+	kind: String,
+	col: Color = Color.WHITE,
+	cutout_col: Color = Color("#1A80C8")
+) -> void:
+	var stroke: float = maxf(2.0, r * 0.28)
+	match kind:
+		"check":
+			var p0: Vector2 = c + Vector2(-r * 0.62, r * 0.04)
+			var p1: Vector2 = c + Vector2(-r * 0.16, r * 0.52)
+			var p2: Vector2 = c + Vector2(r * 0.68, -r * 0.46)
+			var w_chk: float = maxf(2.4, r * 0.32)
+			_draw_thick_round_seg(canvas, p0, p1, col, w_chk)
+			_draw_thick_round_seg(canvas, p1, p2, col, w_chk)
+
+		"close":
+			var d: float = r * 0.50
+			var w_x: float = maxf(2.2, r * 0.30)
+			_draw_thick_round_seg(canvas, c + Vector2(-d, -d), c + Vector2(d, d), col, w_x)
+			_draw_thick_round_seg(canvas, c + Vector2(-d, d), c + Vector2(d, -d), col, w_x)
+
+		"replay":
+			# Mod-uret cirkelpil (⟲ Vis seneste træk)
+			var ar: float = r * 0.64
+			canvas.draw_arc(c, ar, -PI * 0.72, PI * 0.85, 22, col, maxf(2.0, r * 0.25), true)
+			var tip_base: Vector2 = c + Vector2(cos(-PI * 0.72), sin(-PI * 0.72)) * ar
+			var head := PackedVector2Array([
+				tip_base + Vector2(-r * 0.34, r * 0.26),
+				tip_base + Vector2(r * 0.28, r * 0.20),
+				tip_base + Vector2(-r * 0.04, -r * 0.32),
+			])
+			canvas.draw_colored_polygon(head, col)
+
+		"refresh":
+			# Med-uret cirkelpil (↻ Opdater)
+			var ar2: float = r * 0.64
+			canvas.draw_arc(c, ar2, -PI * 0.85, PI * 0.72, 22, col, maxf(2.0, r * 0.25), true)
+			var tip2: Vector2 = c + Vector2(cos(PI * 0.72), sin(PI * 0.72)) * ar2
+			var head2 := PackedVector2Array([
+				tip2 + Vector2(-r * 0.34, -r * 0.24),
+				tip2 + Vector2(r * 0.24, -r * 0.22),
+				tip2 + Vector2(-r * 0.06, r * 0.32),
+			])
+			canvas.draw_colored_polygon(head2, col)
+
+		"home":
+			# 1:1 Partners Hjem-hus (spidst tag + skorsten + husmure + lille dør)
+			var roof := PackedVector2Array([
+				c + Vector2(0.0, -r * 0.78),
+				c + Vector2(-r * 0.84, -r * 0.04),
+				c + Vector2(r * 0.84, -r * 0.04),
+			])
+			canvas.draw_colored_polygon(roof, col)
+			canvas.draw_rect(Rect2(c.x + r * 0.30, c.y - r * 0.62, r * 0.22, r * 0.38), col)
+			canvas.draw_rect(Rect2(c.x - r * 0.56, c.y - r * 0.08, r * 1.12, r * 0.80), col)
+			canvas.draw_rect(Rect2(c.x - r * 0.17, c.y + r * 0.24, r * 0.34, r * 0.50), cutout_col)
+
+		"gear":
+			# 1:1 Partners 8-tands tandhjul med hul i midten
+			var body_r: float = r * 0.64
+			for i in range(8):
+				var a: float = (TAU * float(i)) / 8.0
+				var dir := Vector2(cos(a), sin(a))
+				var perp := dir.orthogonal()
+				var tw: float = r * 0.19
+				var t_in: float = r * 0.48
+				var t_out: float = r * 0.88
+				var tooth := PackedVector2Array([
+					c + dir * t_in - perp * tw,
+					c + dir * t_out - perp * (tw * 0.82),
+					c + dir * t_out + perp * (tw * 0.82),
+					c + dir * t_in + perp * tw,
+				])
+				canvas.draw_colored_polygon(tooth, col)
+			canvas.draw_circle(c, body_r, col)
+			canvas.draw_circle(c, r * 0.29, cutout_col)
+
+		"chat":
+			# 1:1 Partners taleboble med 3 prikker indeni (jf. Skærmbillede 2 øverst th.!)
+			var bw: float = r * 1.56
+			var bh: float = r * 1.16
+			var brect := Rect2(c.x - bw * 0.5, c.y - bh * 0.54, bw, bh)
+			var bsb := StyleBoxFlat.new()
+			bsb.bg_color = col
+			bsb.set_corner_radius_all(max(3, int(r * 0.34)))
+			canvas.draw_style_box(bsb, brect)
+			var tail := PackedVector2Array([
+				c + Vector2(-r * 0.42, bh * 0.36),
+				c + Vector2(-r * 0.62, r * 0.82),
+				c + Vector2(-r * 0.06, bh * 0.38),
+			])
+			canvas.draw_colored_polygon(tail, col)
+			var dot_y: float = brect.get_center().y
+			var dot_r: float = maxf(1.5, r * 0.125)
+			for dx in [-0.38, 0.0, 0.38]:
+				canvas.draw_circle(Vector2(c.x + dx * r, dot_y), dot_r, cutout_col)
+
+		"back":
+			var w_b: float = maxf(2.2, r * 0.28)
+			_draw_thick_round_seg(canvas, c + Vector2(r * 0.62, 0.0), c + Vector2(-r * 0.52, 0.0), col, w_b)
+			_draw_thick_round_seg(canvas, c + Vector2(-r * 0.56, 0.0), c + Vector2(-r * 0.06, -r * 0.48), col, w_b)
+			_draw_thick_round_seg(canvas, c + Vector2(-r * 0.56, 0.0), c + Vector2(-r * 0.06, r * 0.48), col, w_b)
+
+		"leave":
+			# Dør-ramme venstre + pil ud mod højre
+			var lw: float = maxf(1.8, r * 0.22)
+			canvas.draw_polyline(PackedVector2Array([
+				c + Vector2(-r * 0.08, -r * 0.62),
+				c + Vector2(-r * 0.64, -r * 0.62),
+				c + Vector2(-r * 0.64, r * 0.62),
+				c + Vector2(-r * 0.08, r * 0.62),
+			]), col, lw, true)
+			_draw_thick_round_seg(canvas, c + Vector2(-r * 0.22, 0.0), c + Vector2(r * 0.64, 0.0), col, lw)
+			_draw_thick_round_seg(canvas, c + Vector2(r * 0.64, 0.0), c + Vector2(r * 0.26, -r * 0.36), col, lw)
+			_draw_thick_round_seg(canvas, c + Vector2(r * 0.64, 0.0), c + Vector2(r * 0.26, r * 0.36), col, lw)
+
+		"heart":
+			canvas.draw_circle(c + Vector2(-r * 0.36, -r * 0.18), r * 0.42, col)
+			canvas.draw_circle(c + Vector2(r * 0.36, -r * 0.18), r * 0.42, col)
+			canvas.draw_colored_polygon(PackedVector2Array([
+				c + Vector2(-r * 0.76, -r * 0.04),
+				c + Vector2(r * 0.76, -r * 0.04),
+				c + Vector2(0.0, r * 0.78),
+			]), col)
+
+		"swap":
+			# Dobbelt modsatrettet bytte-pil (⇄): øverst mod højre, nederst mod venstre
+			var sw: float = maxf(1.6, r * 0.22)
+			var y_up: float = -r * 0.32
+			var y_dn: float = r * 0.32
+			canvas.draw_line(c + Vector2(-r * 0.66, y_up), c + Vector2(r * 0.42, y_up), col, sw, true)
+			canvas.draw_colored_polygon(PackedVector2Array([
+				c + Vector2(r * 0.74, y_up),
+				c + Vector2(r * 0.24, y_up - r * 0.32),
+				c + Vector2(r * 0.24, y_up + r * 0.32),
+			]), col)
+			canvas.draw_line(c + Vector2(r * 0.66, y_dn), c + Vector2(-r * 0.42, y_dn), col, sw, true)
+			canvas.draw_colored_polygon(PackedVector2Array([
+				c + Vector2(-r * 0.74, y_dn),
+				c + Vector2(-r * 0.24, y_dn - r * 0.32),
+				c + Vector2(-r * 0.24, y_dn + r * 0.32),
+			]), col)
+
+		"clock":
+			var cw: float = maxf(1.5, r * 0.18)
+			canvas.draw_arc(c + Vector2(0, r * 0.08), r * 0.72, 0.0, TAU, 24, col, cw, true)
+			canvas.draw_line(c + Vector2(-r * 0.24, -r * 0.78), c + Vector2(r * 0.24, -r * 0.78), col, cw, true)
+			canvas.draw_line(c + Vector2(0, r * 0.08), c + Vector2(0, -r * 0.34), col, cw, true)
+			canvas.draw_line(c + Vector2(0, r * 0.08), c + Vector2(r * 0.34, r * 0.24), col, cw, true)
+
+		"globe":
+			var gw: float = maxf(1.6, r * 0.16)
+			canvas.draw_arc(c, r * 0.78, 0.0, TAU, 28, col, gw, true)
+			canvas.draw_line(c + Vector2(-r * 0.76, 0), c + Vector2(r * 0.76, 0), col, gw, true)
+			canvas.draw_line(c + Vector2(0, -r * 0.76), c + Vector2(0, r * 0.76), col, gw, true)
+			canvas.draw_arc(c + Vector2(-r * 0.44, 0), r * 0.88, -PI * 0.34, PI * 0.34, 16, col, gw * 0.9, true)
+			canvas.draw_arc(c + Vector2(r * 0.44, 0), r * 0.88, PI * 0.66, PI * 1.34, 16, col, gw * 0.9, true)
+
+		"camera":
+			var cam_rect := Rect2(c.x - r * 0.82, c.y - r * 0.44, r * 1.64, r * 1.08)
+			var csb := StyleBoxFlat.new()
+			csb.bg_color = col
+			csb.set_corner_radius_all(max(2, int(r * 0.20)))
+			canvas.draw_style_box(csb, cam_rect)
+			canvas.draw_colored_polygon(PackedVector2Array([
+				c + Vector2(-r * 0.38, -r * 0.44),
+				c + Vector2(-r * 0.22, -r * 0.70),
+				c + Vector2(r * 0.22, -r * 0.70),
+				c + Vector2(r * 0.38, -r * 0.44),
+			]), col)
+			canvas.draw_circle(c + Vector2(0, r * 0.10), r * 0.36, cutout_col)
+			canvas.draw_circle(c + Vector2(0, r * 0.10), r * 0.20, col)
+
+		"emo_smile", "emo_laugh", "emo_wow", "emo_sweat", "emo_wink", "emo_heart":
+			draw_reaction_face(canvas, c, r, kind)
+
+		_:
+			canvas.draw_circle(c, r * 0.4, col)
+
+
+## Tegner farverige vektor-smileys/hjerter til Hurtig-chat (vises knivskarpt i alle browsere uden emoji-skrifttype!)
+static func draw_reaction_face(canvas: CanvasItem, c: Vector2, r: float, kind: String) -> void:
+	if kind == "emo_heart":
+		draw_vector_icon(canvas, c, r * 0.92, "heart", Color("#EE3E38"))
+		canvas.draw_circle(c + Vector2(-r * 0.28, -r * 0.30), r * 0.13, Color(1, 1, 1, 0.55))
+		return
+
+	var face_dark := Color("#D99B08")
+	var face_mid := Color("#FFD426")
+	var ink := Color("#2B1A06")
+	canvas.draw_circle(c + Vector2(0, r * 0.06), r * 0.88, face_dark)
+	canvas.draw_circle(c, r * 0.85, face_mid)
+	canvas.draw_arc(c, r * 0.70, PI * 1.15, PI * 1.75, 12, Color(1, 1, 1, 0.40), maxf(1.4, r * 0.10), true)
+
+	match kind:
+		"emo_smile":
+			canvas.draw_circle(c + Vector2(-r * 0.28, -r * 0.16), r * 0.11, ink)
+			canvas.draw_circle(c + Vector2(r * 0.28, -r * 0.16), r * 0.11, ink)
+			canvas.draw_arc(c + Vector2(0, r * 0.04), r * 0.40, PI * 0.16, PI * 0.84, 14, ink, maxf(1.8, r * 0.13), true)
+		"emo_laugh":
+			# Glad grine-mund + knibende øjne + glædestårer!
+			canvas.draw_arc(c + Vector2(-r * 0.28, -r * 0.12), r * 0.16, PI * 1.1, PI * 1.9, 10, ink, maxf(1.6, r * 0.12), true)
+			canvas.draw_arc(c + Vector2(r * 0.28, -r * 0.12), r * 0.16, PI * 1.1, PI * 1.9, 10, ink, maxf(1.6, r * 0.12), true)
+			canvas.draw_colored_polygon(PackedVector2Array([
+				c + Vector2(-r * 0.44, r * 0.10),
+				c + Vector2(r * 0.44, r * 0.10),
+				c + Vector2(r * 0.30, r * 0.48),
+				c + Vector2(-r * 0.30, r * 0.48),
+			]), ink)
+			canvas.draw_rect(Rect2(c.x - r * 0.36, c.y + r * 0.10, r * 0.72, r * 0.12), Color.WHITE)
+			canvas.draw_circle(c + Vector2(-r * 0.56, r * 0.06), r * 0.13, Color("#35B6FF"))
+			canvas.draw_circle(c + Vector2(r * 0.56, r * 0.06), r * 0.13, Color("#35B6FF"))
+		"emo_wow":
+			canvas.draw_circle(c + Vector2(-r * 0.28, -r * 0.20), r * 0.12, ink)
+			canvas.draw_circle(c + Vector2(r * 0.28, -r * 0.20), r * 0.12, ink)
+			canvas.draw_circle(c + Vector2(0, r * 0.24), r * 0.23, ink)
+		"emo_sweat":
+			canvas.draw_circle(c + Vector2(-r * 0.28, -r * 0.14), r * 0.11, ink)
+			canvas.draw_circle(c + Vector2(r * 0.28, -r * 0.14), r * 0.11, ink)
+			canvas.draw_arc(c + Vector2(0, r * 0.42), r * 0.28, PI * 1.18, PI * 1.82, 12, ink, maxf(1.6, r * 0.12), true)
+			canvas.draw_circle(c + Vector2(r * 0.54, -r * 0.24), r * 0.15, Color("#35B6FF"))
+		"emo_wink":
+			canvas.draw_circle(c + Vector2(-r * 0.28, -r * 0.16), r * 0.11, ink)
+			canvas.draw_line(c + Vector2(r * 0.14, -r * 0.16), c + Vector2(r * 0.42, -r * 0.16), ink, maxf(1.8, r * 0.13), true)
+			canvas.draw_arc(c + Vector2(0, r * 0.04), r * 0.40, PI * 0.16, PI * 0.84, 14, ink, maxf(1.8, r * 0.13), true)

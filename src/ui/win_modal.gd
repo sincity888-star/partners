@@ -60,15 +60,14 @@ func _ready() -> void:
 	panel.add_child(_stage_canvas)
 
 	var close_btn := Button.new()
-	close_btn.text = "✕"
 	close_btn.custom_minimum_size = Vector2(42, 42)
 	close_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	close_btn.offset_left = -56
 	close_btn.offset_right = -14
 	close_btn.offset_top = 14
 	close_btn.offset_bottom = 56
-	close_btn.add_theme_font_size_override("font_size", 20)
 	ThemePalette.style_circle_icon_button(close_btn, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 21)
+	ThemePalette.set_button_vector_icon(close_btn, "close", Color.WHITE, 0.34)
 	close_btn.pressed.connect(func() -> void:
 		visible = false
 		set_process(false)

@@ -101,10 +101,9 @@ func _build_home_view(parent: Control) -> void:
 	top_r.add_child(sp)
 
 	var close_btn := Button.new()
-	close_btn.text = "✕"
 	close_btn.custom_minimum_size = Vector2(44, 44)
-	close_btn.add_theme_font_size_override("font_size", 21)
 	ThemePalette.style_circle_icon_button(close_btn, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 22)
+	ThemePalette.set_button_vector_icon(close_btn, "close", Color.WHITE, 0.34)
 	close_btn.pressed.connect(_on_continue_guest)
 	top_r.add_child(close_btn)
 
@@ -225,10 +224,9 @@ func _build_form_view(parent: Control) -> void:
 	_form_view.add_child(hdr)
 
 	var back_btn := Button.new()
-	back_btn.text = "←"
 	back_btn.custom_minimum_size = Vector2(42, 42)
-	back_btn.add_theme_font_size_override("font_size", 21)
 	ThemePalette.style_circle_icon_button(back_btn, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 21)
+	ThemePalette.set_button_vector_icon(back_btn, "back", Color.WHITE, 0.34)
 	back_btn.pressed.connect(func() -> void:
 		if not _busy:
 			_show_home()
@@ -243,10 +241,9 @@ func _build_form_view(parent: Control) -> void:
 	hdr.add_child(_form_title_lbl)
 
 	var close_btn2 := Button.new()
-	close_btn2.text = "✕"
 	close_btn2.custom_minimum_size = Vector2(42, 42)
-	close_btn2.add_theme_font_size_override("font_size", 20)
 	ThemePalette.style_circle_icon_button(close_btn2, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 21)
+	ThemePalette.set_button_vector_icon(close_btn2, "close", Color.WHITE, 0.34)
 	close_btn2.pressed.connect(func() -> void:
 		if not _busy:
 			visible = false

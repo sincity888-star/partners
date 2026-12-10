@@ -197,11 +197,10 @@ func _build_game_screen() -> void:
 	top_m.add_child(top_row)
 
 	var home_btn := Button.new()
-	home_btn.text = "⌂"
 	home_btn.custom_minimum_size = Vector2(44, 44)
 	home_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	home_btn.add_theme_font_size_override("font_size", 24)
 	ThemePalette.style_circle_icon_button(home_btn, ThemePalette.CYAN_LINE, Color("#66CEFF"), 22)
+	ThemePalette.set_button_vector_icon(home_btn, "home", Color.WHITE, 0.36, ThemePalette.CYAN_LINE)
 	home_btn.pressed.connect(_on_return_to_lobby)
 	top_row.add_child(home_btn)
 
@@ -215,21 +214,19 @@ func _build_game_screen() -> void:
 	top_row.add_child(logo_ctrl)
 
 	var chat_btn := Button.new()
-	chat_btn.text = "💬"
-	chat_btn.tooltip_text = "Hurtig-chat & Emojis"
+	chat_btn.tooltip_text = "Hurtig-chat & Reaktioner"
 	chat_btn.custom_minimum_size = Vector2(44, 44)
 	chat_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	chat_btn.add_theme_font_size_override("font_size", 20)
 	ThemePalette.style_circle_icon_button(chat_btn, ThemePalette.CYAN_LINE, Color("#66CEFF"), 22)
+	ThemePalette.set_button_vector_icon(chat_btn, "chat", Color.WHITE, 0.36, ThemePalette.CYAN_LINE)
 	chat_btn.pressed.connect(_open_quick_chat_popup)
 	top_row.add_child(chat_btn)
 
 	var gear_btn := Button.new()
-	gear_btn.text = "⚙"
 	gear_btn.custom_minimum_size = Vector2(44, 44)
 	gear_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	gear_btn.add_theme_font_size_override("font_size", 22)
 	ThemePalette.style_circle_icon_button(gear_btn, ThemePalette.CYAN_LINE, Color("#66CEFF"), 22)
+	ThemePalette.set_button_vector_icon(gear_btn, "gear", Color.WHITE, 0.36, ThemePalette.CYAN_LINE)
 	gear_btn.pressed.connect(func() -> void: _settings_modal.open_modal())
 	top_row.add_child(gear_btn)
 
@@ -291,10 +288,9 @@ func _build_game_screen() -> void:
 	ctrl_bar_m.add_child(ctrl_bar)
 
 	_left_circle_btn = Button.new()
-	_left_circle_btn.text = "⟲"
 	_left_circle_btn.custom_minimum_size = Vector2(42, 42)
-	_left_circle_btn.add_theme_font_size_override("font_size", 19)
 	ThemePalette.style_circle_icon_button(_left_circle_btn, Color("#031B3B"), ThemePalette.CYAN_LINE, 21)
+	ThemePalette.set_button_vector_icon(_left_circle_btn, "replay", Color.WHITE, 0.35)
 	_left_circle_btn.pressed.connect(_on_left_circle_pressed)
 	ctrl_bar.add_child(_left_circle_btn)
 
@@ -329,11 +325,20 @@ func _build_game_screen() -> void:
 		"panel",
 		ThemePalette.make_panel_style(Color("#032248"), Color("#29A8FF"), 6, 1, 3)
 	)
+	var clk_hb := HBoxContainer.new()
+	clk_hb.add_theme_constant_override("separation", 4)
+	_turn_clock_pill.add_child(clk_hb)
+	var clk_ico := Control.new()
+	clk_ico.custom_minimum_size = Vector2(15, 16)
+	clk_ico.draw.connect(func() -> void:
+		ThemePalette.draw_vector_icon(clk_ico, clk_ico.size * 0.5, 6.2, "clock", ThemePalette.CYAN_GLOW)
+	)
+	clk_hb.add_child(clk_ico)
 	_turn_clock_lbl = Label.new()
-	_turn_clock_lbl.text = "⏱ 01:15"
+	_turn_clock_lbl.text = "01:15"
 	_turn_clock_lbl.add_theme_font_size_override("font_size", 12)
 	_turn_clock_lbl.add_theme_color_override("font_color", ThemePalette.CYAN_GLOW)
-	_turn_clock_pill.add_child(_turn_clock_lbl)
+	clk_hb.add_child(_turn_clock_lbl)
 	pill_hbox.add_child(_turn_clock_pill)
 
 	_sub_choice_row = HBoxContainer.new()
@@ -343,11 +348,9 @@ func _build_game_screen() -> void:
 	center_pill_holder.add_child(_sub_choice_row)
 
 	_right_circle_btn = Button.new()
-	_right_circle_btn.text = "✓"
 	_right_circle_btn.custom_minimum_size = Vector2(42, 42)
-	_right_circle_btn.add_theme_font_size_override("font_size", 20)
-	ThemePalette.style_circle_icon_button(_right_circle_btn, Color("#031B3B"), ThemePalette.CYAN_LINE, 21)
-	_right_circle_btn.add_theme_color_override("font_color", ThemePalette.GREEN_CTA)
+	ThemePalette.style_circle_icon_button(_right_circle_btn, ThemePalette.GREEN_CTA, Color("#9EF074"), 21)
+	ThemePalette.set_button_vector_icon(_right_circle_btn, "check", Color.WHITE, 0.36)
 	_right_circle_btn.pressed.connect(_on_right_circle_pressed)
 	ctrl_bar.add_child(_right_circle_btn)
 
@@ -477,29 +480,35 @@ func _create_corner_player_hud(visual_slot: int, align_right: bool) -> Control:
 			else:
 				ctrl.draw_rect(crect, Color(0.01, 0.08, 0.18, 0.55))
 
-		# Tegn aktiv hurtig-chat / emoji-taleboble ved spillerens portræt!
+		# Tegn aktiv hurtig-chat / vektor-smiley taleboble ved spillerens portræt!
 		if seat_id < _active_chat_texts.size() and not _active_chat_texts[seat_id].is_empty():
 			if Time.get_ticks_msec() < _active_chat_until_ms[seat_id]:
 				var cmsg: String = _active_chat_texts[seat_id]
-				var tw_est: float = clampf(float(cmsg.length()) * 8.4 + 26.0, 52.0, maxf(130.0, w - 12.0))
-				var bx: float = (w - tw_est - 6.0) if align_right else 6.0
-				var by: float = 2.0
-				var brect := Rect2(Vector2(bx, by), Vector2(tw_est, 30.0))
+				var is_vec_emo: bool = (cmsg.begins_with("[emo_") and cmsg.ends_with("]"))
+				var max_bw: float = maxf(62.0, w - av_r * 2.0 - 16.0)
+				var tw_est: float = 54.0 if is_vec_emo else clampf(float(cmsg.length()) * 8.2 + 22.0, 62.0, max_bw)
+				var bx: float = (w - av_r * 2.0 - 8.0 - tw_est) if align_right else (av_r * 2.0 + 8.0)
+				var by: float = 11.0
+				var brect := Rect2(Vector2(bx, by), Vector2(tw_est, 32.0))
 				var bsb := StyleBoxFlat.new()
 				bsb.bg_color = Color("#FFFFFF")
 				bsb.border_color = ring_col
 				bsb.set_border_width_all(2)
-				bsb.set_corner_radius_all(12)
+				bsb.set_corner_radius_all(14)
 				ctrl.draw_style_box(bsb, brect)
-				ctrl.draw_string(
-					font,
-					Vector2(bx + 6.0, by + 20.0),
-					cmsg,
-					HORIZONTAL_ALIGNMENT_CENTER,
-					tw_est - 12.0,
-					14,
-					Color("#08203E")
-				)
+				if is_vec_emo:
+					var emo_kind: String = cmsg.substr(1, cmsg.length() - 2)
+					ThemePalette.draw_vector_icon(ctrl, brect.get_center(), 12.5, emo_kind)
+				else:
+					ctrl.draw_string(
+						font,
+						Vector2(bx + 6.0, by + 21.0),
+						cmsg,
+						HORIZONTAL_ALIGNMENT_CENTER,
+						tw_est - 12.0,
+						14,
+						Color("#08203E")
+					)
 			else:
 				_active_chat_texts[seat_id] = ""
 	)
@@ -1137,11 +1146,14 @@ func _render_human_turn_ui(player_id: int) -> void:
 		_status_pill_lbl.text = "Ingen træk — kast kort og pas tur"
 		_clear_sub_choice_buttons()
 		var fold_btn := Button.new()
-		fold_btn.text = "Ingen mulige træk — Kast kort og pas tur  ✓"
+		fold_btn.text = "Ingen mulige træk — Kast kort og pas tur    "
 		fold_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fold_btn.custom_minimum_size = Vector2(280, 42)
 		fold_btn.add_theme_font_size_override("font_size", 15)
 		ThemePalette.style_green_cta(fold_btn)
+		fold_btn.draw.connect(func() -> void:
+			ThemePalette.draw_vector_icon(fold_btn, Vector2(fold_btn.size.x - 24.0, fold_btn.size.y * 0.5), 8.5, "check", Color.WHITE)
+		)
 		fold_btn.pressed.connect(func() -> void: _on_right_circle_pressed())
 		_dual_choice_hbox.add_child(fold_btn)
 		_dual_choice_bar.visible = true
@@ -1339,7 +1351,7 @@ func _populate_dual_card_bar_if_needed(
 		return
 
 	if has_spawn:
-		_add_dual_mode_button(player_id, card, -1, "♥  Start brik ud")
+		_add_dual_mode_button(player_id, card, -1, "    Start brik ud")
 
 	var sorted_steps: Array = step_buckets.keys()
 	sorted_steps.sort()
@@ -1366,6 +1378,10 @@ func _add_dual_mode_button(
 		ThemePalette.style_green_cta(btn)
 	else:
 		ThemePalette.style_outline_button(btn, ThemePalette.CYAN_GLOW, Color("#05326B"))
+	if mode_val == -1:
+		btn.draw.connect(func() -> void:
+			ThemePalette.draw_vector_icon(btn, Vector2(24.0, btn.size.y * 0.5), 9.0, "heart", Color.WHITE)
+		)
 	btn.pressed.connect(func() -> void:
 		sfx.play_card()
 		_dual_mode_filter = mode_val
@@ -1427,10 +1443,13 @@ func _show_card_move_targets(
 			# Hvis spilleren har 2+ egne brikker ude, vis lille "Skift brik"-knap
 			if selectable_ids.size() > 1:
 				var chg_btn := Button.new()
-				chg_btn.text = "↺ Anden egen brik"
-				chg_btn.custom_minimum_size = Vector2(118, 38)
+				chg_btn.text = "    Anden egen brik"
+				chg_btn.custom_minimum_size = Vector2(126, 38)
 				chg_btn.add_theme_font_size_override("font_size", 13)
 				ThemePalette.style_outline_button(chg_btn, ThemePalette.CYAN_LINE, Color("#042248"))
+				chg_btn.draw.connect(func() -> void:
+					ThemePalette.draw_vector_icon(chg_btn, Vector2(16.0, chg_btn.size.y * 0.5), 7.5, "replay", ThemePalette.CYAN_GLOW)
+				)
 				chg_btn.pressed.connect(func() -> void:
 					sfx.play_card()
 					_focused_piece_id = -1
@@ -1453,18 +1472,22 @@ func _show_card_move_targets(
 						"owner": op.owner,
 						"index": op.index,
 						"step_tag": 0,
-						"badge": "⇄",
+						"badge": "SWAP",
 					})
 					var captured_swap_m: MoveAction = m
 					var sbtn := Button.new()
 					var col_nm: String = GameTypes.PLAYER_COLOR_NAMES[op.owner]
 					if int(target_owner_counts.get(op.owner, 0)) > 1:
-						sbtn.text = "⇄ %s (%s)" % [col_nm, _describe_track_wedge(op.index)]
+						sbtn.text = "    %s (%s)" % [col_nm, _describe_track_wedge(op.index)]
 					else:
-						sbtn.text = "⇄ Byt med %s" % col_nm
-					sbtn.custom_minimum_size = Vector2(118, 38)
+						sbtn.text = "    Byt med %s" % col_nm
+					sbtn.custom_minimum_size = Vector2(124, 38)
 					sbtn.add_theme_font_size_override("font_size", 13)
 					ThemePalette.style_outline_button(sbtn, ThemePalette.primary(op.owner), Color("#05326B"))
+					var sw_col: Color = ThemePalette.primary(op.owner)
+					sbtn.draw.connect(func() -> void:
+						ThemePalette.draw_vector_icon(sbtn, Vector2(17.0, sbtn.size.y * 0.5), 8.0, "swap", sw_col)
+					)
 					sbtn.pressed.connect(func() -> void:
 						sfx.play_card()
 						_enter_action_preview(player_id, card, captured_swap_m)
@@ -1719,7 +1742,8 @@ func _update_control_buttons() -> void:
 	if engine.phase == GameTypes.Phase.EXCHANGE_PHASE and _exchange_active_human != -1:
 		var has_ex: bool = (_preview_exchange_card_id != -1)
 		_left_circle_btn.visible = has_ex
-		_left_circle_btn.text = "✕"
+		ThemePalette.style_circle_icon_button(_left_circle_btn, Color("#B93524"), Color("#FF9A8B"), 21)
+		ThemePalette.set_button_vector_icon(_left_circle_btn, "close", Color.WHITE, 0.34)
 		_right_circle_btn.visible = has_ex
 		return
 
@@ -1747,7 +1771,8 @@ func _update_control_buttons() -> void:
 
 	if _has_pending_preview or _seven_active or _selected_card_id != -1:
 		_left_circle_btn.visible = true
-		_left_circle_btn.text = "✕"
+		ThemePalette.style_circle_icon_button(_left_circle_btn, Color("#B93524"), Color("#FF9A8B"), 21)
+		ThemePalette.set_button_vector_icon(_left_circle_btn, "close", Color.WHITE, 0.34)
 		_right_circle_btn.visible = _has_pending_preview
 	else:
 		var can_replay: bool = (
@@ -1755,7 +1780,8 @@ func _update_control_buttons() -> void:
 			and not engine.last_move_replay.is_empty()
 		)
 		_left_circle_btn.visible = can_replay
-		_left_circle_btn.text = "⟲"
+		ThemePalette.style_circle_icon_button(_left_circle_btn, Color("#031B3B"), ThemePalette.CYAN_LINE, 21)
+		ThemePalette.set_button_vector_icon(_left_circle_btn, "replay", Color.WHITE, 0.35)
 		_right_circle_btn.visible = false
 
 
@@ -1813,8 +1839,8 @@ func _describe_track_wedge(track_idx: int) -> String:
 	if n > 0:
 		return "felt %d" % n
 	if GameTypes.get_start_tile_owner(track_idx) != -1:
-		return "♥"
-	return "↱"
+		return "startfelt"
+	return "målpil"
 
 
 func _on_right_circle_pressed() -> void:
@@ -2154,16 +2180,16 @@ func _build_quick_chat_popup() -> void:
 	var hdr := HBoxContainer.new()
 	vb.add_child(hdr)
 	var ttl := Label.new()
-	ttl.text = "Hurtig-chat & Emojis"
+	ttl.text = "Hurtig-chat & Smileys"
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ttl.add_theme_font_size_override("font_size", 18)
 	ttl.add_theme_color_override("font_color", ThemePalette.YELLOW_TEXT)
 	hdr.add_child(ttl)
 
 	var close_b := Button.new()
-	close_b.text = "✕"
 	close_b.custom_minimum_size = Vector2(34, 34)
 	ThemePalette.style_circle_icon_button(close_b, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 17)
+	ThemePalette.set_button_vector_icon(close_b, "close", Color.WHITE, 0.34)
 	close_b.pressed.connect(func() -> void: _chat_popup_overlay.visible = false)
 	hdr.add_child(close_b)
 
@@ -2172,15 +2198,14 @@ func _build_quick_chat_popup() -> void:
 	emoji_row.add_theme_constant_override("separation", 8)
 	vb.add_child(emoji_row)
 
-	var emojis: Array[String] = ["👍", "👏", "😂", "😮", "😅", "🔥"]
-	for em in emojis:
-		var cap_em: String = em
+	var emo_kinds: Array[String] = ["emo_smile", "emo_laugh", "emo_heart", "emo_wow", "emo_sweat", "emo_wink"]
+	for ek in emo_kinds:
+		var cap_ek: String = ek
 		var eb := Button.new()
-		eb.text = cap_em
-		eb.custom_minimum_size = Vector2(44, 44)
-		eb.add_theme_font_size_override("font_size", 22)
+		eb.custom_minimum_size = Vector2(46, 46)
 		ThemePalette.style_outline_button(eb, ThemePalette.CYAN_LINE, Color("#042652"))
-		eb.pressed.connect(func() -> void: _send_quick_chat_reaction(cap_em))
+		ThemePalette.set_button_vector_icon(eb, cap_ek, Color.WHITE, 0.38)
+		eb.pressed.connect(func() -> void: _send_quick_chat_reaction("[%s]" % cap_ek))
 		emoji_row.add_child(eb)
 
 	var phrase_grid := GridContainer.new()
@@ -2190,12 +2215,12 @@ func _build_quick_chat_popup() -> void:
 	vb.add_child(phrase_grid)
 
 	var phrases: Array[String] = [
-		"Godt spillet! 👏",
-		"Tak makker! ❤️",
-		"Ups! 😅",
-		"Av for den! 💥",
-		"Kom så! 🔥",
-		"Held og lykke! 🍀",
+		"Godt spillet!",
+		"Tak makker!",
+		"Ups!",
+		"Av for den!",
+		"Kom så!",
+		"Held og lykke!",
 	]
 	for ph in phrases:
 		var cap_ph: String = ph
@@ -2209,10 +2234,13 @@ func _build_quick_chat_popup() -> void:
 		phrase_grid.add_child(pb)
 
 	_chat_leave_guest_btn = Button.new()
-	_chat_leave_guest_btn.text = "↪  Forlad spil (lad robot overtage min plads)"
+	_chat_leave_guest_btn.text = "    Forlad spil (lad robot overtage min plads)"
 	_chat_leave_guest_btn.custom_minimum_size = Vector2(0, 40)
 	_chat_leave_guest_btn.add_theme_font_size_override("font_size", 13)
 	AuthModal._style_solid_colored_button(_chat_leave_guest_btn, Color("#C63B22"))
+	_chat_leave_guest_btn.draw.connect(func() -> void:
+		ThemePalette.draw_vector_icon(_chat_leave_guest_btn, Vector2(22.0, _chat_leave_guest_btn.size.y * 0.5), 8.5, "leave", Color.WHITE)
+	)
 	_chat_leave_guest_btn.pressed.connect(_on_leave_online_match_from_board)
 	_chat_leave_guest_btn.visible = false
 	vb.add_child(_chat_leave_guest_btn)
@@ -2243,7 +2271,7 @@ func _send_quick_chat_reaction(msg: String) -> void:
 			get_tree().create_timer(0.95).timeout.connect(func() -> void:
 				if captured_gen != _session_gen or _is_online_match or not _game_screen.visible:
 					return
-				var replies: Array[String] = ["👍", "👏", "Tak makker! ❤️", "Kom så! 🔥"]
+				var replies: Array[String] = ["[emo_smile]", "[emo_heart]", "Tak makker!", "Kom så!"]
 				_show_seat_chat_bubble(partner_s, replies[randi() % replies.size()], true)
 			)
 
@@ -2315,7 +2343,7 @@ func _update_turn_clock_ui() -> void:
 	if limit_s <= 300:
 		var mm: int = int(rem / 60)
 		var ss: int = rem % 60
-		_turn_clock_lbl.text = "⏱ %02d:%02d" % [mm, ss]
+		_turn_clock_lbl.text = "%02d:%02d" % [mm, ss]
 		if rem <= 10:
 			_turn_clock_lbl.add_theme_color_override("font_color", Color("#FF6E59"))
 		elif rem <= 25:
@@ -2326,9 +2354,9 @@ func _update_turn_clock_ui() -> void:
 		var hrs: int = int(rem / 3600)
 		var mins: int = int((rem % 3600) / 60)
 		if hrs > 0:
-			_turn_clock_lbl.text = "⏱ %dt %02dm" % [hrs, mins]
+			_turn_clock_lbl.text = "%dt %02dm" % [hrs, mins]
 		else:
-			_turn_clock_lbl.text = "⏱ %dm" % mins
+			_turn_clock_lbl.text = "%dm" % mins
 		_turn_clock_lbl.add_theme_color_override("font_color", ThemePalette.CYAN_GLOW)
 
 

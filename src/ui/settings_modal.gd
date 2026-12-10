@@ -78,10 +78,9 @@ func _ready() -> void:
 	header_row.add_child(title)
 
 	var close_btn := Button.new()
-	close_btn.text = "✕"
 	close_btn.custom_minimum_size = Vector2(42, 42)
-	close_btn.add_theme_font_size_override("font_size", 20)
 	ThemePalette.style_circle_icon_button(close_btn, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 21)
+	ThemePalette.set_button_vector_icon(close_btn, "close", Color.WHITE, 0.34)
 	close_btn.pressed.connect(func() -> void: visible = false)
 	header_row.add_child(close_btn)
 
@@ -269,6 +268,14 @@ func _create_circle_toggle(text_str: String, on_click: Callable) -> Button:
 	btn.add_theme_color_override("font_color", Color.WHITE)
 	btn.add_theme_color_override("font_hover_color", ThemePalette.CYAN_GLOW)
 	btn.set_meta("raw_label", text_str)
+	btn.set_meta("is_checked", false)
+	btn.draw.connect(func() -> void:
+		var chk: bool = bool(btn.get_meta("is_checked", false))
+		var rc := Vector2(13.0, btn.size.y * 0.5)
+		btn.draw_arc(rc, 8.5, 0.0, TAU, 24, ThemePalette.CYAN_GLOW if chk else Color("#88A8C8"), 2.0, true)
+		if chk:
+			btn.draw_circle(rc, 4.6, ThemePalette.CYAN_GLOW)
+	)
 	btn.pressed.connect(on_click)
 	return btn
 
@@ -277,8 +284,10 @@ func _set_toggle_visual(btn: Button, checked: bool) -> void:
 	if btn == null:
 		return
 	var raw: String = String(btn.get_meta("raw_label", ""))
-	btn.text = ("◉  " if checked else "◯  ") + raw
+	btn.set_meta("is_checked", checked)
+	btn.text = "      " + raw
 	btn.add_theme_color_override("font_color", Color.WHITE if checked else Color("#B8CCE0"))
+	btn.queue_redraw()
 
 
 func _refresh_toggles() -> void:
@@ -338,9 +347,9 @@ func _build_rules_popup() -> void:
 	top_r.add_child(hdr)
 
 	var x_btn := Button.new()
-	x_btn.text = "✕"
 	x_btn.custom_minimum_size = Vector2(40, 40)
 	ThemePalette.style_circle_icon_button(x_btn, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 20)
+	ThemePalette.set_button_vector_icon(x_btn, "close", Color.WHITE, 0.34)
 	x_btn.pressed.connect(func() -> void: _rules_popup.visible = false)
 	top_r.add_child(x_btn)
 
@@ -376,14 +385,14 @@ func _build_rules_popup() -> void:
 		+ "• KORTBYTTE HVER RUNDE:\n"
 		+ "Alle får 4 kort fra bunken med 56 specialkort. Før første træk giver hver spiller 1 kort skjult til sin makker.\n\n"
 		+ "• KORTENE:\n"
-		+ "  ♥ / Hjerte-kort (♥, ♥/8, ♥/13): Ryk 1 brik ud på dit ♥-startfelt (eller ryk 8 / 13 frem).\n"
+		+ "  Hjerte-kort (Hjerte, Hjerte/8, Hjerte/13): Ryk 1 brik ud på dit Hjerte-startfelt (eller ryk 8 / 13 frem).\n"
 		+ "  1 / 14: Ryk 1 felt ELLER 14 felter frem.\n"
-		+ "  -4: Ryk 4 felter baglæns på hovedsporet (smart genvej bag om din ↱ mål-pil!).\n"
+		+ "  -4: Ryk 4 felter baglæns på hovedsporet (smart genvej bag om din mål-pil!).\n"
 		+ "  7×1: Fordel 7 enkelte skridt mellem dine brikker — alle brikker du passerer undervejs slås hjem!\n"
-		+ "  Byt plads (⇄): Byt to ufredede brikker på hovedsporet.\n\n"
+		+ "  Byt plads: Byt to ufredede brikker på hovedsporet.\n\n"
 		+ "• MÅLCIRKLER & OVERSKYDENDE SKRIDT:\n"
 		+ "Målcirklerne fyldes op indefra og ud, og egne brikker i mål må ikke hoppes over. Er kortværdien for høj, studser brikken de overskydende felter tilbage igen!\n\n"
 		+ "• SPÆRRING & DOBBELTBLOKERING:\n"
-		+ "En brik på eget ♥-startfelt — eller 2 ens brikker på samme felt — er fredet og spærrer for alle."
+		+ "En brik på eget Hjerte-startfelt — eller 2 ens brikker på samme felt — er fredet og spærrer for alle."
 	)
 	sc.add_child(txt)

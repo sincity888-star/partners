@@ -144,7 +144,13 @@ static func draw_card_in_rect(
 
 		GameTypes.CardKind.SWAP:
 			_draw_swap_pawns_symbol(canvas, center, circle_r, white_col)
-			_draw_four_corners_same(canvas, font, rect, pad_x, pad_y, "⇄", idx_fs, charcoal)
+			var sw_r: float = rect.size.x * 0.082
+			var c_pad_x: float = pad_x + sw_r * 0.75
+			var c_pad_y: float = pad_y + sw_r * 0.82
+			ThemePalette.draw_vector_icon(canvas, rect.position + Vector2(c_pad_x, c_pad_y), sw_r, "swap", charcoal)
+			ThemePalette.draw_vector_icon(canvas, Vector2(rect.end.x - c_pad_x, rect.position.y + c_pad_y), sw_r, "swap", charcoal)
+			ThemePalette.draw_vector_icon(canvas, Vector2(rect.position.x + c_pad_x, rect.end.y - c_pad_y), sw_r, "swap", charcoal)
+			ThemePalette.draw_vector_icon(canvas, rect.end - Vector2(c_pad_x, c_pad_y), sw_r, "swap", charcoal)
 
 		GameTypes.CardKind.MINUS_FOUR:
 			_draw_div_four_symbol(canvas, font, center, circle_r, white_col)

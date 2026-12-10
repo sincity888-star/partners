@@ -151,13 +151,13 @@ func _run_live_firebase_test() -> void:
 			break
 	_assert_ok(found_match, "Online-kampen vises automatisk under Lobbyens 'Spil'-fane hos begge spillere")
 
-	# Test hurtig-chat / emoji-reaktion ved bordet + "Forlad spil til robot" for gæst (Klient 2)!
-	var chat_ok: bool = await fb2.send_match_reaction(match_id, 2, "Godt spillet! 👏")
+	# Test hurtig-chat / smiley-reaktion ved bordet + "Forlad spil til robot" for gæst (Klient 2)!
+	var chat_ok: bool = await fb2.send_match_reaction(match_id, 2, "[emo_laugh]")
 	var after_chat_doc: Dictionary = await fb1.fetch_match(match_id)
 	var lc_d: Dictionary = after_chat_doc.get("last_chat", {}) as Dictionary
 	_assert_ok(
-		chat_ok and String(lc_d.get("text", "")) == "Godt spillet! 👏" and int(lc_d.get("seat", -1)) == 2,
-		"Hurtig-chat / emoji-reaktion fra Klient 2 modtages straks hos Klient 1"
+		chat_ok and String(lc_d.get("text", "")) == "[emo_laugh]" and int(lc_d.get("seat", -1)) == 2,
+		"Hurtig-chat / vektor-smiley fra Klient 2 modtages straks hos Klient 1"
 	)
 
 	# Verificér at kun opretteren (Klient 1) må slette kampen — Klient 2 bliver afvist!

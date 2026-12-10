@@ -123,10 +123,9 @@ func _ready() -> void:
 	hdr_row.add_child(title)
 
 	var close_btn := Button.new()
-	close_btn.text = "✕"
 	close_btn.custom_minimum_size = Vector2(42, 42)
-	close_btn.add_theme_font_size_override("font_size", 20)
 	ThemePalette.style_circle_icon_button(close_btn, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 21)
+	ThemePalette.set_button_vector_icon(close_btn, "close", Color.WHITE, 0.34)
 	close_btn.pressed.connect(func() -> void: visible = false)
 	hdr_row.add_child(close_btn)
 
@@ -307,7 +306,7 @@ func _create_seat_widget(seat_idx: int) -> VBoxContainer:
 			if _seat_modes[seat_idx] == "open_online":
 				circle.draw_circle(c, r, Color("#05336B"))
 				circle.draw_arc(c, r, 0.0, TAU, 36, ring_col, 3.2, true)
-				circle.draw_string(ThemeDB.fallback_font, c + Vector2(-r, 6), "🌐", HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, 20, Color.WHITE)
+				ThemePalette.draw_vector_icon(circle, c, 15.0, "globe", ThemePalette.CYAN_GLOW)
 			else:
 				var is_hum: bool = (_seat_controllers[seat_idx] == GameTypes.PlayerController.HUMAN)
 				ThemePalette.draw_avatar(
@@ -368,10 +367,9 @@ func _build_choose_player_screen(parent_margin: MarginContainer) -> void:
 	vb.add_child(hdr)
 
 	var back_btn := Button.new()
-	back_btn.text = "←"
 	back_btn.custom_minimum_size = Vector2(42, 42)
-	back_btn.add_theme_font_size_override("font_size", 21)
 	ThemePalette.style_circle_icon_button(back_btn, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 21)
+	ThemePalette.set_button_vector_icon(back_btn, "back", Color.WHITE, 0.34)
 	back_btn.pressed.connect(func() -> void: _choose_player_view.visible = false)
 	hdr.add_child(back_btn)
 
@@ -555,13 +553,16 @@ func _rebuild_family_rows() -> void:
 	oc_hb.add_theme_constant_override("separation", 12)
 	open_card.add_child(oc_hb)
 	var oc_sp := Control.new()
-	oc_sp.custom_minimum_size = Vector2(8, 0)
+	oc_sp.custom_minimum_size = Vector2(36, 42)
+	oc_sp.draw.connect(func() -> void:
+		ThemePalette.draw_vector_icon(oc_sp, Vector2(20, oc_sp.size.y * 0.5), 13.0, "globe", ThemePalette.CYAN_GLOW)
+	)
 	oc_hb.add_child(oc_sp)
 	var oc_lbl := Label.new()
 	oc_lbl.text = (
-		"🌐  Åben online-plads (Deltag med rumkode)\nEn anden telefon/PC kan hoppe ind på denne plads"
+		"Åben online-plads (Deltag med rumkode)\nEn anden telefon/PC kan hoppe ind på denne plads"
 		if logged_in
-		else "🌐  Log ind for at invitere venner online på andre telefoner"
+		else "Log ind for at invitere venner online på andre telefoner"
 	)
 	oc_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	oc_lbl.add_theme_font_size_override("font_size", 13)

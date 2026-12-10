@@ -133,11 +133,10 @@ func _build_lobby_ui() -> void:
 	top_m.add_child(top_row)
 
 	var gear_btn := Button.new()
-	gear_btn.text = "⚙"
 	gear_btn.custom_minimum_size = Vector2(44, 44)
 	gear_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	gear_btn.add_theme_font_size_override("font_size", 22)
 	ThemePalette.style_circle_icon_button(gear_btn, ThemePalette.CYAN_LINE, Color("#66CEFF"), 22)
+	ThemePalette.set_button_vector_icon(gear_btn, "gear", Color.WHITE, 0.36, ThemePalette.CYAN_LINE)
 	gear_btn.pressed.connect(func() -> void: open_settings_requested.emit())
 	top_row.add_child(gear_btn)
 
@@ -151,11 +150,10 @@ func _build_lobby_ui() -> void:
 	top_row.add_child(logo_ctrl)
 
 	var help_btn := Button.new()
-	help_btn.text = "💬"
 	help_btn.custom_minimum_size = Vector2(44, 44)
 	help_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	help_btn.add_theme_font_size_override("font_size", 18)
 	ThemePalette.style_circle_icon_button(help_btn, ThemePalette.CYAN_LINE, Color("#66CEFF"), 22)
+	ThemePalette.set_button_vector_icon(help_btn, "chat", Color.WHITE, 0.36, ThemePalette.CYAN_LINE)
 	help_btn.pressed.connect(func() -> void: open_rules_requested.emit())
 	top_row.add_child(help_btn)
 
@@ -257,10 +255,9 @@ func _build_spil_page() -> VBoxContainer:
 	_room_code_bar.add_child(join_btn)
 
 	var sync_btn := Button.new()
-	sync_btn.text = "↻"
 	sync_btn.custom_minimum_size = Vector2(38, 38)
-	sync_btn.add_theme_font_size_override("font_size", 18)
 	ThemePalette.style_circle_icon_button(sync_btn, Color("#042B5C"), ThemePalette.CYAN_LINE, 19)
+	ThemePalette.set_button_vector_icon(sync_btn, "refresh", ThemePalette.CYAN_GLOW, 0.35)
 	sync_btn.pressed.connect(func() -> void:
 		if firebase_ref != null and save_mgr_ref != null and save_mgr_ref.is_logged_in():
 			_room_status_lbl.text = "Opdaterer online-spil..."
@@ -521,22 +518,20 @@ func _create_online_match_tile(mdoc: Dictionary, status_line: String, is_joinabl
 
 	if is_creator:
 		var del_btn := Button.new()
-		del_btn.text = "✕"
 		del_btn.tooltip_text = "Slet spil (kun opretter)"
-		del_btn.custom_minimum_size = Vector2(24, 24)
-		del_btn.position = Vector2(154, 4)
-		del_btn.add_theme_font_size_override("font_size", 11)
-		ThemePalette.style_circle_icon_button(del_btn, Color(0, 0, 0, 0.55), Color.TRANSPARENT, 12)
+		del_btn.custom_minimum_size = Vector2(26, 26)
+		del_btn.position = Vector2(152, 4)
+		ThemePalette.style_circle_icon_button(del_btn, Color(0, 0, 0, 0.62), Color.TRANSPARENT, 13)
+		ThemePalette.set_button_vector_icon(del_btn, "close", Color.WHITE, 0.32)
 		del_btn.pressed.connect(func() -> void: delete_online_match_requested.emit(m_id))
 		tile.add_child(del_btn)
 	elif not is_joinable_invite and not my_uid.is_empty():
 		var leave_btn := Button.new()
-		leave_btn.text = "↪"
 		leave_btn.tooltip_text = "Forlad spil (lad robot overtage din plads)"
 		leave_btn.custom_minimum_size = Vector2(26, 26)
 		leave_btn.position = Vector2(152, 4)
-		leave_btn.add_theme_font_size_override("font_size", 12)
-		ThemePalette.style_circle_icon_button(leave_btn, Color(0.02, 0.14, 0.30, 0.82), ThemePalette.CYAN_LINE, 13)
+		ThemePalette.style_circle_icon_button(leave_btn, Color(0.02, 0.14, 0.30, 0.85), ThemePalette.CYAN_LINE, 13)
+		ThemePalette.set_button_vector_icon(leave_btn, "leave", ThemePalette.CYAN_GLOW, 0.34)
 		leave_btn.pressed.connect(func() -> void: _open_leave_confirm(m_id))
 		tile.add_child(leave_btn)
 
@@ -595,11 +590,10 @@ func _create_saved_game_tile(game_dict: Dictionary) -> VBoxContainer:
 	)
 
 	var del_btn := Button.new()
-	del_btn.text = "✕"
-	del_btn.custom_minimum_size = Vector2(24, 24)
-	del_btn.position = Vector2(154, 4)
-	del_btn.add_theme_font_size_override("font_size", 11)
-	ThemePalette.style_circle_icon_button(del_btn, Color(0, 0, 0, 0.55), Color.TRANSPARENT, 12)
+	del_btn.custom_minimum_size = Vector2(26, 26)
+	del_btn.position = Vector2(152, 4)
+	ThemePalette.style_circle_icon_button(del_btn, Color(0, 0, 0, 0.62), Color.TRANSPARENT, 13)
+	ThemePalette.set_button_vector_icon(del_btn, "close", Color.WHITE, 0.32)
 	del_btn.pressed.connect(func() -> void: delete_saved_game_requested.emit(g_id))
 	tile.add_child(del_btn)
 
@@ -946,8 +940,11 @@ func _render_friends_and_results(users: Array[Dictionary], is_search_result: boo
 		act_btn.custom_minimum_size = Vector2(86, 38)
 		act_btn.add_theme_font_size_override("font_size", 13)
 		if already_friend:
-			act_btn.text = "✓ Ven"
+			act_btn.text = "    Ven"
 			ThemePalette.style_outline_button(act_btn, ThemePalette.CYAN_LINE, Color("#042248"))
+			act_btn.draw.connect(func() -> void:
+				ThemePalette.draw_vector_icon(act_btn, Vector2(20.0, act_btn.size.y * 0.5), 7.5, "check", ThemePalette.GREEN_CTA)
+			)
 			act_btn.pressed.connect(func() -> void:
 				await firebase_ref.remove_friend(uid)
 				_refresh_venner_page()

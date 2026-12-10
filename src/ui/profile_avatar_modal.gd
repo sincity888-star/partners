@@ -71,10 +71,9 @@ func _ready() -> void:
 	hdr.add_child(title)
 
 	var close_btn := Button.new()
-	close_btn.text = "✕"
 	close_btn.custom_minimum_size = Vector2(42, 42)
-	close_btn.add_theme_font_size_override("font_size", 20)
 	ThemePalette.style_circle_icon_button(close_btn, ThemePalette.GREEN_CLOSE, Color.TRANSPARENT, 21)
+	ThemePalette.set_button_vector_icon(close_btn, "close", Color.WHITE, 0.34)
 	close_btn.pressed.connect(func() -> void:
 		if not _saving:
 			visible = false
@@ -102,10 +101,13 @@ func _ready() -> void:
 
 	# Knap til at uploade eget billede fra PC / Mobil
 	var upload_btn := Button.new()
-	upload_btn.text = "📷  Vælg dit eget billede / foto"
+	upload_btn.text = "    Vælg dit eget billede / foto"
 	upload_btn.custom_minimum_size = Vector2(0, 44)
 	upload_btn.add_theme_font_size_override("font_size", 16)
 	ThemePalette.style_outline_button(upload_btn, ThemePalette.CYAN_GLOW, Color("#05336B"))
+	upload_btn.draw.connect(func() -> void:
+		ThemePalette.draw_vector_icon(upload_btn, Vector2(34.0, upload_btn.size.y * 0.5), 11.0, "camera", ThemePalette.CYAN_GLOW, Color("#05336B"))
+	)
 	upload_btn.pressed.connect(_on_pick_custom_image_pressed)
 	vbox.add_child(upload_btn)
 

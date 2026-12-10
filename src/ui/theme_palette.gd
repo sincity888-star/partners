@@ -228,32 +228,59 @@ static func draw_partners_logo(
 		canvas.draw_arc(center, inner_r, 0.0, TAU, 48, BG_DARK_NAVY, 2.5, true)
 
 	var letters: String = "PARTNERS"
-	var step_x: float = disc_radius * 1.88
-	var start_x: float = center.x - step_x * 3.5
+	var step_x: float = disc_radius * 1.74
+	var half_span: float = float(letters.length() - 1) * 0.5
+	var start_x: float = center.x - step_x * half_span
+
+	# Sammenhængende mørkeblå kapsel-ramme bag de 8 blanke bogstav-skiver (præcis som på original-appens topbar!)
+	var cap_pad: float = disc_radius * 1.18
+	var cap_w: float = step_x * float(letters.length() - 1) + cap_pad * 2.0
+	var cap_h: float = disc_radius * 2.34
+	var cap_rect := Rect2(center.x - cap_w * 0.5, center.y - cap_h * 0.5, cap_w, cap_h)
+	var cap_sb := StyleBoxFlat.new()
+	cap_sb.bg_color = Color("#011129")
+	cap_sb.border_color = Color("#0D4A85")
+	cap_sb.set_border_width_all(1)
+	cap_sb.set_corner_radius_all(int(cap_h * 0.5))
+	cap_sb.shadow_color = Color(0, 0, 0, 0.42)
+	cap_sb.shadow_size = 4
+	cap_sb.shadow_offset = Vector2(0, 2)
+	canvas.draw_style_box(cap_sb, cap_rect)
 
 	for i in range(letters.length()):
 		var pos := Vector2(start_x + float(i) * step_x, center.y)
 		# Slagskygge
-		canvas.draw_circle(pos + Vector2(0, disc_radius * 0.14), disc_radius * 1.04, Color(0, 0, 0, 0.45))
+		canvas.draw_circle(pos + Vector2(0, disc_radius * 0.10), disc_radius * 1.02, Color(0, 0, 0, 0.45))
 		# Ydre mørkeblå kant
-		canvas.draw_circle(pos, disc_radius, Color("#021633"))
-		# Blå glasagtig ring
-		canvas.draw_arc(pos, disc_radius * 0.88, 0.0, TAU, 28, Color("#1565A8"), maxf(1.8, disc_radius * 0.12), true)
-		canvas.draw_circle(pos, disc_radius * 0.78, Color("#062A59"))
-		# Øvre glansbue
-		canvas.draw_arc(pos, disc_radius * 0.72, PI * 1.12, PI * 1.88, 16, Color(1, 1, 1, 0.25), maxf(1.5, disc_radius * 0.10), true)
+		canvas.draw_circle(pos, disc_radius * 0.98, Color("#021633"))
+		# Blå glasagtig 3D-ring
+		canvas.draw_arc(pos, disc_radius * 0.86, 0.0, TAU, 28, Color("#1E78C2"), maxf(1.8, disc_radius * 0.13), true)
+		canvas.draw_circle(pos, disc_radius * 0.76, Color("#072E63"))
+		# Øvre hvid glansbue
+		canvas.draw_arc(pos, disc_radius * 0.68, PI * 1.12, PI * 1.88, 16, Color(1, 1, 1, 0.30), maxf(1.5, disc_radius * 0.11), true)
 
 		var fs: int = max(11, int(disc_radius * 1.18))
 		var ch: String = letters.substr(i, 1)
+		# Diskret mørk tekstskygge + ekstra fyldig hvid bogstavtegning
 		canvas.draw_string(
 			font,
-			pos + Vector2(-disc_radius, float(fs) * 0.36),
+			pos + Vector2(-disc_radius, float(fs) * 0.36 + 1.2),
 			ch,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			disc_radius * 2.0,
 			fs,
-			Color.WHITE
+			Color(0, 0, 0, 0.55)
 		)
+		for ox in [-0.35, 0.35]:
+			canvas.draw_string(
+				font,
+				pos + Vector2(-disc_radius + ox, float(fs) * 0.36),
+				ch,
+				HORIZONTAL_ALIGNMENT_CENTER,
+				disc_radius * 2.0,
+				fs,
+				Color.WHITE
+			)
 
 
 ## Tegner opretstående lakeret 3D-spillebrik (præcis som de 4 store brikker i bruger-login-vinduet!).

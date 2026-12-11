@@ -200,8 +200,8 @@ func animate_move_resolution(
 		var mid_a: Vector2 = _wheel_center + Vector2(-_inner_r * 0.28, -_inner_r * 0.14)
 		var mid_b: Vector2 = _wheel_center + Vector2(_inner_r * 0.28, _inner_r * 0.14)
 
-		tok_a.z_index = 40
-		tok_b.z_index = 40
+		tok_a.z_index = 8
+		tok_b.z_index = 8
 		var phase_dur: float = 0.30 * inv_speed
 		tween.tween_callback(func() -> void:
 			tok_a.set_spotlight_glow(1.0)
@@ -247,7 +247,7 @@ func animate_move_resolution(
 				var target_pos: Vector2 = get_zone_world_pos(s_zone, piece_owner, s_idx)
 
 				tween.tween_callback(func() -> void:
-					tok.z_index = 30
+					tok.z_index = 6
 					if sfx != null:
 						if s_zone == GameTypes.Zone.GOAL:
 							sfx.play_goal()
@@ -269,7 +269,7 @@ func animate_move_resolution(
 							var home_pos: Vector2 = get_zone_world_pos(GameTypes.Zone.NEST, victim_owner, nest_slot)
 							var home_dur: float = 0.28 * inv_speed
 							tween.tween_callback(func() -> void:
-								victim_tok.z_index = 35
+								victim_tok.z_index = 7
 								if sfx != null:
 									sfx.play_capture()
 							)
@@ -425,7 +425,7 @@ func _position_all_tokens_from_board(board: BoardState) -> void:
 		tok.position = base_pos
 		tok.set_perspective_from_center(_wheel_center, _outer_r)
 		tok.scale = Vector2.ONE
-		tok.z_index = 10 + (p.index if p.zone == GameTypes.Zone.GOAL else 0)
+		tok.z_index = 1 + (p.index if p.zone == GameTypes.Zone.GOAL else 0)
 
 
 func _refresh_token_flags() -> void:

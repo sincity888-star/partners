@@ -1,10 +1,10 @@
-﻿// This service worker is required to expose an exported Godot project as a
+// This service worker is required to expose an exported Godot project as a
 // Progressive Web App. It provides an offline fallback page telling the user
 // that they need an Internet connection to run the project if desired.
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796935652|4986674';
+const CACHE_VERSION = '1797018804|7256016';
 /** @type {string} */
 const CACHE_PREFIX = 'Partners - Famil-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

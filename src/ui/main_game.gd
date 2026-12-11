@@ -124,27 +124,34 @@ func _ready() -> void:
 	_build_game_screen()
 
 	_lobby_screen = LobbyScreen.new()
+	_lobby_screen.z_index = 80
 	_lobby_screen.bind_services(save_mgr, firebase)
 	add_child(_lobby_screen)
 
 	_pass_overlay = PassOverlay.new()
+	_pass_overlay.z_index = 100
 	add_child(_pass_overlay)
 
 	_win_modal = WinModal.new()
+	_win_modal.z_index = 105
 	_win_modal.closed_to_lobby.connect(_on_return_to_lobby)
 	add_child(_win_modal)
 
 	_new_game_modal = NewGameModal.new()
+	_new_game_modal.z_index = 110
 	add_child(_new_game_modal)
 
 	_settings_modal = SettingsModal.new()
+	_settings_modal.z_index = 120
 	_settings_modal.apply_settings_dict(save_mgr.settings)
 	add_child(_settings_modal)
 
 	_profile_avatar_modal = ProfileAvatarModal.new()
+	_profile_avatar_modal.z_index = 125
 	add_child(_profile_avatar_modal)
 
 	_auth_modal = AuthModal.new()
+	_auth_modal.z_index = 130
 	add_child(_auth_modal)
 
 	_connect_all_signals()
@@ -180,6 +187,7 @@ func _build_game_screen() -> void:
 
 	# 1. Topbar (🏠 venstre, PARTNERS-logo midt, ⚙ højre)
 	var top_bar := PanelContainer.new()
+	top_bar.z_index = 20
 	top_bar.custom_minimum_size = Vector2(0, 62)
 	var top_sb := StyleBoxFlat.new()
 	top_sb.bg_color = ThemePalette.TOPBAR_NAVY
@@ -232,6 +240,7 @@ func _build_game_screen() -> void:
 
 	# 2. Øverste spiller-række: Spiller 1 (Gul, NV) venstre & Spiller 2 (Grøn, NØ) højre
 	var upper_players_m := MarginContainer.new()
+	upper_players_m.z_index = 20
 	upper_players_m.add_theme_constant_override("margin_left", 12)
 	upper_players_m.add_theme_constant_override("margin_right", 12)
 	upper_players_m.add_theme_constant_override("margin_top", 4)
@@ -258,6 +267,7 @@ func _build_game_screen() -> void:
 
 	# 4. Nederste spiller-række: Spiller 0 (Rød, SV / Mig) venstre & Spiller 3 (Blå, SØ) højre
 	var lower_players_m := MarginContainer.new()
+	lower_players_m.z_index = 20
 	lower_players_m.add_theme_constant_override("margin_left", 12)
 	lower_players_m.add_theme_constant_override("margin_right", 12)
 	lower_players_m.add_theme_constant_override("margin_bottom", 2)
@@ -278,6 +288,7 @@ func _build_game_screen() -> void:
 
 	# 5. Kontrolbjælke over kortene: [⟲ / ✕]  ---  ("Vælg et kort" / "Godkend eller fortryd")  ---  [✓]
 	var ctrl_bar_m := MarginContainer.new()
+	ctrl_bar_m.z_index = 20
 	ctrl_bar_m.add_theme_constant_override("margin_left", 14)
 	ctrl_bar_m.add_theme_constant_override("margin_right", 14)
 	root_vbox.add_child(ctrl_bar_m)
@@ -356,6 +367,7 @@ func _build_game_screen() -> void:
 
 	# Valg-bjælke lige over kortbakken til dobbeltkort (1/14, ♥/8, ♥/13), så knapperne er store og tydelige!
 	_dual_choice_bar = PanelContainer.new()
+	_dual_choice_bar.z_index = 20
 	_dual_choice_bar.visible = false
 	_dual_choice_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_dual_choice_bar.add_theme_stylebox_override(
@@ -379,6 +391,7 @@ func _build_game_screen() -> void:
 
 	# 6. Nederste kortbakke (Skifter til gul #F5C414 i byttefasen, mørkeblå i turfasen!)
 	_bottom_tray_bg = PanelContainer.new()
+	_bottom_tray_bg.z_index = 20
 	_bottom_tray_bg.custom_minimum_size = Vector2(0, 178)
 	_set_bottom_tray_yellow(false)
 	root_vbox.add_child(_bottom_tray_bg)
@@ -2149,6 +2162,7 @@ func _redraw_all_corners() -> void:
 
 func _build_quick_chat_popup() -> void:
 	_chat_popup_overlay = ColorRect.new()
+	_chat_popup_overlay.z_index = 90
 	_chat_popup_overlay.color = Color(0.0, 0.03, 0.09, 0.60)
 	_chat_popup_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	_chat_popup_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
